@@ -1,0 +1,5 @@
+{
+  "name": "@astrogeek/database",
+  "private": true,
+  "type": "module"
+}

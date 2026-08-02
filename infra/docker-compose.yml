@@ -1,0 +1,23 @@
+name: astrogeek-local
+
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-astrogeek}
+      POSTGRES_USER: ${POSTGRES_USER:-astrogeek}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-change-me}
+    ports:
+      - "${POSTGRES_HOST_PORT:-56432}:5432"
+    volumes:
+      - astrogeek-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  astrogeek-postgres:

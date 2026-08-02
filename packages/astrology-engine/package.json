@@ -1,0 +1,5 @@
+{
+  "name": "@astrogeek/astrology-engine",
+  "private": true,
+  "type": "module"
+}

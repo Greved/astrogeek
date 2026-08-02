@@ -1,0 +1,7 @@
+.worktrees/
+.next/
+coverage/
+dist/
+docs/
+node_modules/
+bun.lock

@@ -1,0 +1,29 @@
+{
+  "name": "astrogeek",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.3",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "bun run check:workspaces",
+    "check:workspaces": "bun scripts/check-workspaces.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify": "bun run check:workspaces && bun run format:check && bun run lint && bun run typecheck && bun test",
+    "verify:phase1": "bun scripts/verify-phase1.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/bun": "^1.3.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

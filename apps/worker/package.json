@@ -1,0 +1,5 @@
+{
+  "name": "@astrogeek/worker",
+  "private": true,
+  "type": "module"
+}

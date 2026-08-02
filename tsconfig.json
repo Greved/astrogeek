@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["scripts/**/*.ts", "tests/**/*.ts", "apps/**/*.ts", "packages/**/*.ts"],
+  "exclude": [".worktrees", "node_modules", "dist", ".next"]
+}
