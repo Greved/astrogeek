@@ -32,6 +32,14 @@
     },
     "apps/worker": {
       "name": "@astrogeek/worker",
+      "dependencies": {
+        "@astrogeek/ai-orchestration": "workspace:*",
+        "@astrogeek/astrology-engine": "workspace:*",
+        "@astrogeek/interpretation-knowledge": "workspace:*",
+      },
+      "devDependencies": {
+        "@electric-sql/pglite": "0.5.4",
+      },
     },
     "packages/ai-orchestration": {
       "name": "@astrogeek/ai-orchestration",
