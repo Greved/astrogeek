@@ -10,6 +10,7 @@
     "@astrogeek/ai-orchestration": "workspace:*",
     "@astrogeek/astrology-engine": "workspace:*",
     "@astrogeek/auth": "workspace:*",
+    "@astrogeek/billing": "workspace:*",
     "@astrogeek/contracts": "workspace:*",
     "hono": "4.12.33",
     "zod": "4.4.3"
