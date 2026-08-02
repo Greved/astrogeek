@@ -1,0 +1,204 @@
+version: 1
+roadmap: docs/astrogeek-launch-plan/11-roadmap-and-operations.md
+updatedAt: "2026-08-02"
+items:
+  - id: scope-foundation
+    kind: scope
+    state: automated-pass
+    roadmapText: Monorepo, CI, environments, database, and authentication.
+    evidence:
+      paths:
+        - package.json
+        - .github/workflows/ci.yml
+        - .env.example
+        - infra/docker-compose.yml
+        - packages/database/migrations/0000_phase1.sql
+        - packages/auth/test/auth-service.test.ts
+      commands:
+        - bun run check:workspaces
+        - bun test tests/repository/foundation.test.ts packages/database/test packages/auth/test
+
+  - id: scope-engine
+    kind: scope
+    state: automated-pass
+    roadmapText: Deterministic natal chart engine and golden fixtures.
+    evidence:
+      paths:
+        - packages/astrology-engine/src/calculate.ts
+        - packages/astrology-engine/test/golden.test.ts
+        - packages/test-fixtures/src/chart-catalog.ts
+      commands:
+        - bun test packages/astrology-engine packages/test-fixtures
+
+  - id: scope-web-onboarding
+    kind: scope
+    state: automated-pass
+    roadmapText: Responsive onboarding and Big Three with a full-chart skeleton.
+    evidence:
+      paths:
+        - apps/web/components/alpha-journey.tsx
+        - apps/web/test/alpha-journey.test.tsx
+        - tests/e2e/alpha-journey.spec.ts
+      commands:
+        - bun run --cwd apps/web test
+        - bun run test:e2e
+
+  - id: scope-daily-transit
+    kind: scope
+    state: automated-pass
+    roadmapText: One personalized daily transit.
+    evidence:
+      paths:
+        - packages/astrology-engine/src/transits.ts
+        - packages/astrology-engine/test/transits.test.ts
+        - apps/worker/test/generate-reading.test.ts
+      commands:
+        - bun test packages/astrology-engine/test/transits.test.ts apps/worker/test/generate-reading.test.ts
+
+  - id: scope-bounded-follow-up
+    kind: scope
+    state: automated-pass
+    roadmapText: Bounded follow-up questions.
+    evidence:
+      paths:
+        - apps/api/src/routes/readings.ts
+        - apps/api/test/readings.test.ts
+        - apps/web/components/alpha-journey.tsx
+      commands:
+        - bun test apps/api/test/readings.test.ts apps/web/test/alpha-journey.test.tsx
+
+  - id: scope-provenance-feedback-admin
+    kind: scope
+    state: automated-pass
+    roadmapText: Reading provenance, feedback, and a basic founder admin and support view.
+    evidence:
+      paths:
+        - apps/api/src/routes/admin.ts
+        - apps/api/src/routes/feedback.ts
+        - apps/api/test/admin.test.ts
+        - apps/api/test/feedback.test.ts
+        - tests/e2e/admin.spec.ts
+      commands:
+        - bun test apps/api/test/admin.test.ts apps/api/test/feedback.test.ts
+        - bun run test:e2e
+
+  - id: scope-email
+    kind: scope
+    state: automated-pass
+    roadmapText: Email service messages.
+    evidence:
+      paths:
+        - packages/email/src/templates.ts
+        - packages/email/test/templates.test.ts
+        - apps/worker/test/send-email.test.ts
+      commands:
+        - bun test packages/email/test apps/worker/test/send-email.test.ts
+
+  - id: scope-freemius
+    kind: scope
+    state: open-provider
+    roadmapText: Freemius submission, sandbox configuration, signed webhook fixtures, and non-charging checkout rehearsal.
+    evidence:
+      paths:
+        - docs/operations/freemius-phase1-evidence.md
+        - packages/billing/test/signature.test.ts
+        - apps/api/test/billing-rehearsal.test.ts
+      commands:
+        - bun test packages/billing/test apps/api/test/billing-rehearsal.test.ts
+    reason: Local fixture rehearsal passes, but product acceptance, account eligibility, and hosted sandbox lifecycle evidence do not exist yet.
+    nextAction: Submit the product and KYC, then store sanitized provider records and a hosted sandbox lifecycle record.
+
+  - id: scope-interpretation-units
+    kind: scope
+    state: automated-pass
+    roadmapText: Initial owned interpretation units.
+    evidence:
+      paths:
+        - packages/interpretation-knowledge/content/en/alpha.yaml
+        - packages/interpretation-knowledge/test/catalog.test.ts
+        - packages/ai-orchestration/test/generate.test.ts
+      commands:
+        - bun test packages/interpretation-knowledge packages/ai-orchestration
+
+  - id: scope-content-factory
+    kind: scope
+    state: automated-pass
+    roadmapText: Content Factory trend configuration and first source-backed Remotion template.
+    evidence:
+      paths:
+        - docs/operations/phase-1-runbook.md
+        - marketing/market-packs/en-global.yaml
+        - tests/marketing/contracts.test.ts
+      commands:
+        - bun test tests/marketing/contracts.test.ts
+        - Content Factory branch feature/astrogeek-phase-1 at 9e8ffe3 passed bun test and bun run typecheck
+
+  - id: gate-chart-tolerance
+    kind: gate
+    state: automated-pass
+    roadmapText: Chart facts meet the tolerance suite.
+    evidence:
+      paths:
+        - packages/astrology-engine/test/golden.test.ts
+        - packages/astrology-engine/test/properties.test.ts
+        - packages/astrology-engine/test/unknown-time.test.ts
+      commands:
+        - bun test packages/astrology-engine
+
+  - id: gate-safety-privacy
+    kind: gate
+    state: open-human
+    roadmapText: No critical safety or privacy issues.
+    evidence:
+      paths:
+        - packages/ai-orchestration/test/generate.test.ts
+        - packages/analytics/test/events.test.ts
+        - docs/operations/phase-1-runbook.md
+      commands:
+        - bun test packages/ai-orchestration packages/analytics
+    reason: Automated safety and data-minimization tests pass, but an independent launch review has not been signed off.
+    nextAction: Complete and record a human safety, privacy, and threat-model review against the release candidate.
+
+  - id: gate-freemius-eligibility
+    kind: gate
+    state: open-provider
+    roadmapText: Written Freemius product acceptance and maker and payout eligibility are recorded before any charge.
+    evidence:
+      paths:
+        - docs/operations/freemius-phase1-evidence.md
+      commands: []
+    reason: No written product acceptance, KYC approval, or payout eligibility record has been received.
+    nextAction: Obtain and store sanitized Freemius acceptance, KYC, and payout eligibility evidence; keep billing disabled.
+
+  - id: gate-week4-retention
+    kind: gate
+    state: open-cohort
+    roadmapText: At least 20 percent of invited users are retained at week four.
+    evidence:
+      paths:
+        - docs/operations/phase-1-runbook.md
+      commands: []
+    reason: The invited 30 to 50 person alpha cohort has not run for four weeks.
+    nextAction: Run the invited alpha and attach a dated cohort report with denominator, retained count, and definition.
+
+  - id: gate-usefulness
+    kind: gate
+    state: open-cohort
+    roadmapText: Usefulness averages at least 4 out of 5 with qualitative specificity evidence.
+    evidence:
+      paths:
+        - docs/operations/phase-1-runbook.md
+      commands: []
+    reason: There is no completed invited cohort with usefulness scores and reviewed qualitative feedback.
+    nextAction: Export an aggregate usefulness report and a redacted qualitative specificity review after the alpha.
+
+  - id: gate-founder-hours
+    kind: gate
+    state: open-cohort
+    roadmapText: Founder operates support and content in no more than 10 hours per week outside development.
+    evidence:
+      paths:
+        - docs/operations/phase-1-runbook.md
+      commands: []
+    reason: Founder support and content time has not been measured during a live invited cohort.
+    nextAction: Track weekly support and content time during alpha and attach a four-week operating report.
