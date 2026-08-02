@@ -3,7 +3,7 @@ import {
   AnalyticsEventSchema,
   createAnalyticsClient,
   parseAnalyticsEvent,
-  type AnalyticsSink
+  type AnalyticsSink,
 } from "../src";
 
 describe("privacy-safe analytics catalog", () => {
@@ -20,8 +20,8 @@ describe("privacy-safe analytics catalog", () => {
         status: "success",
         durationMs: 84,
         birthTimePrecision: "unknown",
-        houseFallback: "omitted"
-      }
+        houseFallback: "omitted",
+      },
     });
 
     expect(event.name).toBe("chart_calculated");
@@ -35,7 +35,7 @@ describe("privacy-safe analytics catalog", () => {
     ["email", "person@example.com"],
     ["journalText", "private reflection"],
     ["question", "Will this happen?"],
-    ["errorMessage", "raw provider error"]
+    ["errorMessage", "raw provider error"],
   ])("rejects prohibited property %s", (key, value) => {
     expect(() =>
       AnalyticsEventSchema.parse({
@@ -48,9 +48,9 @@ describe("privacy-safe analytics catalog", () => {
           durationMs: 10,
           birthTimePrecision: "exact",
           houseFallback: "none",
-          [key]: value
-        }
-      })
+          [key]: value,
+        },
+      }),
     ).toThrow();
   });
 
@@ -63,9 +63,9 @@ describe("privacy-safe analytics catalog", () => {
         properties: {
           usefulness: 5,
           reaction: "useful",
-          comment: "This described my private situation"
-        }
-      })
+          comment: "This described my private situation",
+        },
+      }),
     ).toThrow();
   });
 
@@ -75,7 +75,7 @@ describe("privacy-safe analytics catalog", () => {
       capture(event) {
         captured.push(event);
         return Promise.resolve();
-      }
+      },
     };
     const analytics = createAnalyticsClient(sink);
 
@@ -86,8 +86,8 @@ describe("privacy-safe analytics catalog", () => {
       properties: {
         field: "birth_time",
         outcome: "unknown",
-        market: "en-global"
-      }
+        market: "en-global",
+      },
     });
 
     expect(captured).toHaveLength(1);

@@ -1,11 +1,14 @@
 import { z } from "zod";
 
 const IdSchema = z.string().min(3).max(128);
-const MarketSchema = z.string().regex(/^[a-z]{2}(?:-[a-z0-9]+)*$/).max(32);
+const MarketSchema = z
+  .string()
+  .regex(/^[a-z]{2}(?:-[a-z0-9]+)*$/)
+  .max(32);
 
 function eventSchema<Name extends string, Properties extends z.ZodType>(
   name: Name,
-  properties: Properties
+  properties: Properties,
 ) {
   return z
     .object({
@@ -16,7 +19,7 @@ function eventSchema<Name extends string, Properties extends z.ZodType>(
       sessionId: IdSchema.optional(),
       cohortId: IdSchema.optional(),
       experimentId: IdSchema.optional(),
-      properties
+      properties,
     })
     .strict();
 }
@@ -27,9 +30,9 @@ const OnboardingStartedEventSchema = eventSchema(
     .object({
       entryPoint: z.enum(["landing", "invite", "magic_link"]),
       market: MarketSchema,
-      variant: IdSchema.optional()
+      variant: IdSchema.optional(),
     })
-    .strict()
+    .strict(),
 );
 
 const OnboardingFieldCompletedEventSchema = eventSchema(
@@ -38,9 +41,9 @@ const OnboardingFieldCompletedEventSchema = eventSchema(
     .object({
       field: z.enum(["birth_date", "birth_place", "birth_time", "focus"]),
       outcome: z.enum(["completed", "approximate", "unknown", "skipped"]),
-      market: MarketSchema
+      market: MarketSchema,
     })
-    .strict()
+    .strict(),
 );
 
 const ChartCalculatedEventSchema = eventSchema(
@@ -52,9 +55,9 @@ const ChartCalculatedEventSchema = eventSchema(
       status: z.enum(["success", "failed"]),
       durationMs: z.number().int().nonnegative(),
       birthTimePrecision: z.enum(["exact", "approximate", "unknown"]),
-      houseFallback: z.enum(["none", "whole_sign", "omitted"])
+      houseFallback: z.enum(["none", "whole_sign", "omitted"]),
     })
-    .strict()
+    .strict(),
 );
 
 const ReadingGenerationCompletedEventSchema = eventSchema(
@@ -67,9 +70,9 @@ const ReadingGenerationCompletedEventSchema = eventSchema(
       status: z.enum(["success", "fallback", "redirect", "failed"]),
       durationMs: z.number().int().nonnegative(),
       costMicrousd: z.number().int().nonnegative().optional(),
-      repairCount: z.number().int().nonnegative().max(3)
+      repairCount: z.number().int().nonnegative().max(3),
     })
-    .strict()
+    .strict(),
 );
 
 const ReadingViewedEventSchema = eventSchema(
@@ -79,9 +82,9 @@ const ReadingViewedEventSchema = eventSchema(
       readingType: z.enum(["onboarding", "daily", "follow_up"]),
       featureVersion: IdSchema,
       status: z.enum(["ready", "pending", "failed"]),
-      market: MarketSchema.optional()
+      market: MarketSchema.optional(),
     })
-    .strict()
+    .strict(),
 );
 
 const FollowUpSelectedEventSchema = eventSchema(
@@ -89,9 +92,9 @@ const FollowUpSelectedEventSchema = eventSchema(
   z
     .object({
       chip: z.enum(["show_evidence", "reflection_prompt", "today_focus"]),
-      featureVersion: IdSchema
+      featureVersion: IdSchema,
     })
-    .strict()
+    .strict(),
 );
 
 const ReadingFeedbackRecordedEventSchema = eventSchema(
@@ -99,9 +102,9 @@ const ReadingFeedbackRecordedEventSchema = eventSchema(
   z
     .object({
       usefulness: z.number().int().min(1).max(5),
-      reaction: z.enum(["useful", "not_useful", "generic", "fact_error"])
+      reaction: z.enum(["useful", "not_useful", "generic", "fact_error"]),
     })
-    .strict()
+    .strict(),
 );
 
 const EmailDeliveryCompletedEventSchema = eventSchema(
@@ -111,9 +114,9 @@ const EmailDeliveryCompletedEventSchema = eventSchema(
       template: z.enum(["magic_link", "reading_ready", "weekly_digest"]),
       provider: z.enum(["file", "smtp"]),
       status: z.enum(["sent", "deduplicated", "failed"]),
-      durationMs: z.number().int().nonnegative()
+      durationMs: z.number().int().nonnegative(),
     })
-    .strict()
+    .strict(),
 );
 
 const BillingRehearsalCompletedEventSchema = eventSchema(
@@ -123,9 +126,9 @@ const BillingRehearsalCompletedEventSchema = eventSchema(
       provider: z.literal("freemius"),
       environment: z.literal("sandbox"),
       status: z.enum(["accepted", "rejected", "duplicate"]),
-      signatureValid: z.boolean()
+      signatureValid: z.boolean(),
     })
-    .strict()
+    .strict(),
 );
 
 export const AnalyticsEventSchema = z.discriminatedUnion("name", [
@@ -137,7 +140,7 @@ export const AnalyticsEventSchema = z.discriminatedUnion("name", [
   FollowUpSelectedEventSchema,
   ReadingFeedbackRecordedEventSchema,
   EmailDeliveryCompletedEventSchema,
-  BillingRehearsalCompletedEventSchema
+  BillingRehearsalCompletedEventSchema,
 ]);
 
 export type AnalyticsEvent = z.infer<typeof AnalyticsEventSchema>;
@@ -155,6 +158,6 @@ export function createAnalyticsClient(sink: AnalyticsSink) {
   return {
     async capture(input: AnalyticsEventInput): Promise<void> {
       await sink.capture(parseAnalyticsEvent(input));
-    }
+    },
   };
 }
