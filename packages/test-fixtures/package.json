@@ -1,5 +1,9 @@
 {
   "name": "@astrogeek/test-fixtures",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": "./src/chart-catalog.ts",
+  "scripts": {
+    "generate:charts": "bun scripts/generate-chart-fixtures.ts"
+  }
 }

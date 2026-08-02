@@ -1,0 +1,320 @@
+{
+  "id": "1990-midyear-london",
+  "matrixTags": ["century-20", "northern", "time-exact", "placidus"],
+  "input": {
+    "localDate": "1990-07-01",
+    "timeAccuracy": "exact",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "timeZone": "Europe/London",
+    "localTime": "12:00"
+  },
+  "options": {},
+  "source": {
+    "positions": "Astronomy Engine 2.1.19",
+    "timeZones": "IANA tzdb through @js-temporal/polyfill 0.5.1",
+    "houses": "Astrogeek tropical Placidus with Whole Sign polar fallback",
+    "independentValidation": "Pending consulting astrologer fixture review",
+    "toleranceDegrees": 0.000001
+  },
+  "expected": {
+    "engineVersion": "astrogeek-0.1.0+astronomy-engine-2.1.19",
+    "zodiac": "tropical",
+    "houseSystem": "placidus",
+    "instantUtc": "1990-07-01T11:00:00Z",
+    "timeConfidence": "high",
+    "bodies": [
+      {
+        "body": "sun",
+        "longitude": 99.359725,
+        "latitude": -0.000021,
+        "sign": "cancer",
+        "degreeInSign": 9.359725,
+        "retrograde": false
+      },
+      {
+        "body": "moon",
+        "longitude": 206.502648,
+        "latitude": -5.117911,
+        "sign": "libra",
+        "degreeInSign": 26.502648,
+        "retrograde": false
+      },
+      {
+        "body": "mercury",
+        "longitude": 97.809859,
+        "latitude": 1.148551,
+        "sign": "cancer",
+        "degreeInSign": 7.809859,
+        "retrograde": false
+      },
+      {
+        "body": "venus",
+        "longitude": 67.648697,
+        "latitude": -1.515906,
+        "sign": "gemini",
+        "degreeInSign": 7.648697,
+        "retrograde": false
+      },
+      {
+        "body": "mars",
+        "longitude": 22.343306,
+        "latitude": -2.051899,
+        "sign": "aries",
+        "degreeInSign": 22.343306,
+        "retrograde": false
+      },
+      {
+        "body": "jupiter",
+        "longitude": 109.404639,
+        "latitude": 0.209514,
+        "sign": "cancer",
+        "degreeInSign": 19.404639,
+        "retrograde": false
+      },
+      {
+        "body": "saturn",
+        "longitude": 292.988195,
+        "latitude": 0.09516,
+        "sign": "capricorn",
+        "degreeInSign": 22.988195,
+        "retrograde": true
+      },
+      {
+        "body": "uranus",
+        "longitude": 277.52407,
+        "latitude": -0.328492,
+        "sign": "capricorn",
+        "degreeInSign": 7.52407,
+        "retrograde": true
+      },
+      {
+        "body": "neptune",
+        "longitude": 283.29881,
+        "latitude": 0.876078,
+        "sign": "capricorn",
+        "degreeInSign": 13.29881,
+        "retrograde": true
+      },
+      {
+        "body": "pluto",
+        "longitude": 225.134336,
+        "latitude": 15.735276,
+        "sign": "scorpio",
+        "degreeInSign": 15.134336,
+        "retrograde": true
+      }
+    ],
+    "angles": [
+      {
+        "angle": "ascendant",
+        "longitude": 175.848094,
+        "sign": "virgo",
+        "degreeInSign": 25.848094
+      },
+      {
+        "angle": "midheaven",
+        "longitude": 84.596061,
+        "sign": "gemini",
+        "degreeInSign": 24.596061
+      }
+    ],
+    "houses": [
+      {
+        "house": 1,
+        "longitude": 175.848094,
+        "sign": "virgo",
+        "degreeInSign": 25.848094
+      },
+      {
+        "house": 2,
+        "longitude": 199.221152,
+        "sign": "libra",
+        "degreeInSign": 19.221152
+      },
+      {
+        "house": 3,
+        "longitude": 228.822303,
+        "sign": "scorpio",
+        "degreeInSign": 18.822303
+      },
+      {
+        "house": 4,
+        "longitude": 264.596061,
+        "sign": "sagittarius",
+        "degreeInSign": 24.596061
+      },
+      {
+        "house": 5,
+        "longitude": 300.946337,
+        "sign": "aquarius",
+        "degreeInSign": 0.946337
+      },
+      {
+        "house": 6,
+        "longitude": 331.479302,
+        "sign": "pisces",
+        "degreeInSign": 1.479302
+      },
+      {
+        "house": 7,
+        "longitude": 355.848094,
+        "sign": "pisces",
+        "degreeInSign": 25.848094
+      },
+      {
+        "house": 8,
+        "longitude": 19.221152,
+        "sign": "aries",
+        "degreeInSign": 19.221152
+      },
+      {
+        "house": 9,
+        "longitude": 48.822303,
+        "sign": "taurus",
+        "degreeInSign": 18.822303
+      },
+      {
+        "house": 10,
+        "longitude": 84.596061,
+        "sign": "gemini",
+        "degreeInSign": 24.596061
+      },
+      {
+        "house": 11,
+        "longitude": 120.946337,
+        "sign": "leo",
+        "degreeInSign": 0.946337
+      },
+      {
+        "house": 12,
+        "longitude": 151.479302,
+        "sign": "virgo",
+        "degreeInSign": 1.479302
+      }
+    ],
+    "aspects": [
+      {
+        "firstBody": "sun",
+        "secondBody": "mercury",
+        "type": "conjunction",
+        "exactAngle": 0,
+        "separation": 1.549866,
+        "orb": 1.549866
+      },
+      {
+        "firstBody": "sun",
+        "secondBody": "uranus",
+        "type": "opposition",
+        "exactAngle": 180,
+        "separation": 178.164345,
+        "orb": 1.835655
+      },
+      {
+        "firstBody": "sun",
+        "secondBody": "neptune",
+        "type": "opposition",
+        "exactAngle": 180,
+        "separation": 176.060915,
+        "orb": 3.939085
+      },
+      {
+        "firstBody": "sun",
+        "secondBody": "pluto",
+        "type": "trine",
+        "exactAngle": 120,
+        "separation": 125.774611,
+        "orb": 5.774611
+      },
+      {
+        "firstBody": "moon",
+        "secondBody": "mars",
+        "type": "opposition",
+        "exactAngle": 180,
+        "separation": 175.840658,
+        "orb": 4.159342
+      },
+      {
+        "firstBody": "moon",
+        "secondBody": "saturn",
+        "type": "square",
+        "exactAngle": 90,
+        "separation": 86.485547,
+        "orb": 3.514453
+      },
+      {
+        "firstBody": "mercury",
+        "secondBody": "uranus",
+        "type": "opposition",
+        "exactAngle": 180,
+        "separation": 179.714211,
+        "orb": 0.285789
+      },
+      {
+        "firstBody": "mercury",
+        "secondBody": "neptune",
+        "type": "opposition",
+        "exactAngle": 180,
+        "separation": 174.511049,
+        "orb": 5.488951
+      },
+      {
+        "firstBody": "mars",
+        "secondBody": "jupiter",
+        "type": "square",
+        "exactAngle": 90,
+        "separation": 87.061333,
+        "orb": 2.938667
+      },
+      {
+        "firstBody": "mars",
+        "secondBody": "saturn",
+        "type": "square",
+        "exactAngle": 90,
+        "separation": 89.355111,
+        "orb": 0.644889
+      },
+      {
+        "firstBody": "jupiter",
+        "secondBody": "saturn",
+        "type": "opposition",
+        "exactAngle": 180,
+        "separation": 176.416444,
+        "orb": 3.583556
+      },
+      {
+        "firstBody": "jupiter",
+        "secondBody": "neptune",
+        "type": "opposition",
+        "exactAngle": 180,
+        "separation": 173.894171,
+        "orb": 6.105829
+      },
+      {
+        "firstBody": "jupiter",
+        "secondBody": "pluto",
+        "type": "trine",
+        "exactAngle": 120,
+        "separation": 115.729697,
+        "orb": 4.270303
+      },
+      {
+        "firstBody": "uranus",
+        "secondBody": "neptune",
+        "type": "conjunction",
+        "exactAngle": 0,
+        "separation": 5.77474,
+        "orb": 5.77474
+      },
+      {
+        "firstBody": "neptune",
+        "secondBody": "pluto",
+        "type": "sextile",
+        "exactAngle": 60,
+        "separation": 58.164474,
+        "orb": 1.835526
+      }
+    ]
+  },
+  "expectedHash": "c7ee374faf0522ae08c85408ee84b08610bd6a8c67c3c982e5af81c72184aba8"
+}
