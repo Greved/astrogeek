@@ -1,5 +1,14 @@
 {
   "name": "@astrogeek/api",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json"
+  },
+  "dependencies": {
+    "@astrogeek/auth": "workspace:*",
+    "hono": "4.12.33",
+    "zod": "4.4.3"
+  }
 }

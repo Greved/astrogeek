@@ -1,5 +1,13 @@
 {
   "name": "@astrogeek/auth",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.4"
+  }
 }
