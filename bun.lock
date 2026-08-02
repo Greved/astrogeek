@@ -29,6 +29,10 @@
     },
     "packages/ai-orchestration": {
       "name": "@astrogeek/ai-orchestration",
+      "dependencies": {
+        "@astrogeek/interpretation-knowledge": "workspace:*",
+        "zod": "4.4.3",
+      },
     },
     "packages/analytics": {
       "name": "@astrogeek/analytics",

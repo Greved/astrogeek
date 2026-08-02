@@ -1,5 +1,14 @@
 {
   "name": "@astrogeek/ai-orchestration",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json"
+  },
+  "dependencies": {
+    "@astrogeek/interpretation-knowledge": "workspace:*",
+    "zod": "4.4.3"
+  }
 }
