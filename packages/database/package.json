@@ -1,5 +1,18 @@
 {
   "name": "@astrogeek/database",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "migrate": "bun src/cli/migrate.ts",
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "postgres": "3.4.9"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.4",
+    "drizzle-kit": "0.31.10"
+  }
 }
