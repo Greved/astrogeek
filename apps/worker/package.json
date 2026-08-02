@@ -9,6 +9,7 @@
   "dependencies": {
     "@astrogeek/ai-orchestration": "workspace:*",
     "@astrogeek/astrology-engine": "workspace:*",
+    "@astrogeek/email": "workspace:*",
     "@astrogeek/interpretation-knowledge": "workspace:*"
   },
   "devDependencies": {
