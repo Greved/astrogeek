@@ -3,7 +3,14 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: [".worktrees/**", "node_modules/**", "dist/**", ".next/**", "eslint.config.mjs"],
+    ignores: [
+      ".worktrees/**",
+      "node_modules/**",
+      "dist/**",
+      "**/.next/**",
+      "**/next-env.d.ts",
+      "eslint.config.mjs",
+    ],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

@@ -6,6 +6,7 @@
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
+    "jsx": "preserve",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "module": "Preserve",
     "moduleDetection": "force",

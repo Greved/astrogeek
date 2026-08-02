@@ -4,6 +4,9 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+test-results/
+playwright-report/
+.playwright-cli/
 
 # Local configuration and secrets
 .env
