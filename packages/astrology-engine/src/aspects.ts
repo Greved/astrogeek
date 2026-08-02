@@ -1,7 +1,7 @@
-import type { AspectFact, AspectType, BodyId } from "./contracts";
+import type { AspectFact, AspectType, BodyId, TransitAspectFact } from "./contracts";
 import { angularDistance, roundDegrees } from "./math";
 
-const aspectDefinitions: Array<{
+export const majorAspectDefinitions: ReadonlyArray<{
   type: AspectType;
   exactAngle: number;
   maximumOrb: number;
@@ -27,7 +27,7 @@ export function detectMajorAspects(
       if (!second) continue;
 
       const separation = roundDegrees(angularDistance(first.longitude, second.longitude));
-      const definition = aspectDefinitions.find(
+      const definition = majorAspectDefinitions.find(
         ({ exactAngle, maximumOrb }) => Math.abs(separation - exactAngle) <= maximumOrb,
       );
       if (!definition) continue;
@@ -35,6 +35,34 @@ export function detectMajorAspects(
       aspects.push({
         firstBody: first.body,
         secondBody: second.body,
+        type: definition.type,
+        exactAngle: definition.exactAngle,
+        separation,
+        orb: roundDegrees(Math.abs(separation - definition.exactAngle)),
+      });
+    }
+  }
+
+  return aspects;
+}
+
+export function detectTransitAspects(
+  transitingBodies: Array<{ body: BodyId; longitude: number }>,
+  natalBodies: Array<{ body: BodyId; longitude: number }>,
+): TransitAspectFact[] {
+  const aspects: TransitAspectFact[] = [];
+
+  for (const transit of transitingBodies) {
+    for (const natal of natalBodies) {
+      const separation = roundDegrees(angularDistance(transit.longitude, natal.longitude));
+      const definition = majorAspectDefinitions.find(
+        ({ exactAngle, maximumOrb }) => Math.abs(separation - exactAngle) <= maximumOrb,
+      );
+      if (!definition) continue;
+
+      aspects.push({
+        transitBody: transit.body,
+        natalBody: natal.body,
         type: definition.type,
         exactAngle: definition.exactAngle,
         separation,

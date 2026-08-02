@@ -41,6 +41,32 @@ export type AspectFact = {
   orb: number;
 };
 
+export type TransitAspectFact = {
+  transitBody: BodyId;
+  natalBody: BodyId;
+  type: AspectType;
+  exactAngle: number;
+  separation: number;
+  orb: number;
+};
+
+export type RankedTransitAspect = TransitAspectFact & {
+  score: number;
+};
+
+export type SkyEvent =
+  | {
+      body: BodyId;
+      type: "ingress";
+      fromSign: ZodiacSign;
+      toSign: ZodiacSign;
+    }
+  | {
+      body: BodyId;
+      type: "station";
+      retrograde: boolean;
+    };
+
 export type BirthInput = {
   localDate: string;
   localTime?: string;
@@ -85,4 +111,13 @@ export type ChartFacts = {
   angles: AnglePosition[];
   houses: HouseCusp[];
   aspects: AspectFact[];
+};
+
+export type DailyTransits = {
+  engineVersion: string;
+  instantUtc: string;
+  bodies: BodyPosition[];
+  events: SkyEvent[];
+  rankedAspects: RankedTransitAspect[];
+  selected: RankedTransitAspect | null;
 };
