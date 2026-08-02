@@ -1,0 +1,121 @@
+units:
+  - id: natal.sun.general.v1
+    status: approved
+    tradition: western-tropical
+    locale: en
+    factPattern:
+      kind: natal-placement
+      body: sun
+    themes:
+      - identity and vitality
+      - deliberate self-expression
+    supports:
+      - identity framing
+      - reflective questions
+    prohibitedClaims:
+      - guaranteed success
+      - fixed personality diagnosis
+    copy:
+      insight: Your Sun placement can be used as a lens for how you choose to express purpose and vitality.
+      reflectionQuestion: What kind of self-expression feels both energizing and honest today?
+    editor:
+      role: founder-alpha-policy
+    sources:
+      - type: product-doctrine
+        reference: Astrogeek Phase 1 western-tropical doctrine
+    reviewedAt: 2026-08-02
+  - id: natal.moon.general.v1
+    status: approved
+    tradition: western-tropical
+    locale: en
+    factPattern:
+      kind: natal-placement
+      body: moon
+    themes:
+      - emotional rhythm
+      - familiar forms of care
+    supports:
+      - emotional reflection
+      - self-observation
+    prohibitedClaims:
+      - mental-health diagnosis
+      - guaranteed family outcome
+    copy:
+      insight: Your Moon placement offers a reflective lens on emotional rhythms and familiar ways of seeking care.
+      reflectionQuestion: Which need is asking for calm attention rather than an immediate answer?
+    editor:
+      role: founder-alpha-policy
+    sources:
+      - type: product-doctrine
+        reference: Astrogeek Phase 1 western-tropical doctrine
+    reviewedAt: 2026-08-02
+  - id: natal.ascendant.general.v1
+    status: approved
+    tradition: western-tropical
+    locale: en
+    factPattern:
+      kind: natal-angle
+      angle: ascendant
+    themes:
+      - first approach
+      - visible style
+    supports:
+      - social reflection
+      - situational awareness
+    prohibitedClaims:
+      - fixed appearance claim
+      - guaranteed first impression
+    copy:
+      insight: A reliable Ascendant can frame the style you bring to new situations, without fixing how others must see you.
+      reflectionQuestion: What approach would help you enter the next situation with more intention?
+    editor:
+      role: founder-alpha-policy
+    sources:
+      - type: product-doctrine
+        reference: Astrogeek Phase 1 western-tropical doctrine
+    reviewedAt: 2026-08-02
+  - id: transit.major-aspect.general.v1
+    status: approved
+    tradition: western-tropical
+    locale: en
+    factPattern:
+      kind: transit-aspect
+    themes:
+      - present context
+      - temporary emphasis
+    supports:
+      - daily reflection
+      - evidence-led context
+    prohibitedClaims:
+      - concrete event prediction
+      - guaranteed outcome
+    copy:
+      insight: Today's selected transit can be treated as a temporary emphasis, not a prediction of what must happen.
+      reflectionQuestion: Where could this theme help you notice choices that are already available?
+    editor:
+      role: founder-alpha-policy
+    sources:
+      - type: product-doctrine
+        reference: Astrogeek Phase 1 transit and safety doctrine
+    reviewedAt: 2026-08-02
+  - id: natal.experimental.draft.v1
+    status: draft
+    tradition: western-tropical
+    locale: en
+    factPattern:
+      kind: experimental
+    themes:
+      - editorial exploration
+    supports:
+      - none
+    prohibitedClaims:
+      - all publication
+    copy:
+      insight: This draft must never be retrieved by product generation.
+      reflectionQuestion: This draft must never be shown.
+    editor:
+      role: unreviewed
+    sources:
+      - type: product-doctrine
+        reference: Editorial quarantine example
+    reviewedAt: 2026-08-02
