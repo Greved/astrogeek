@@ -61,6 +61,6 @@ export const charts = pgTable(
       table.inputHash,
       table.engineVersion,
     ),
-    uniqueIndex("charts_facts_hash_idx").on(table.factsHash),
+    index("charts_facts_hash_idx").on(table.factsHash),
   ],
 );

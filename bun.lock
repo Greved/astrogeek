@@ -16,9 +16,15 @@
     "apps/api": {
       "name": "@astrogeek/api",
       "dependencies": {
+        "@astrogeek/ai-orchestration": "workspace:*",
+        "@astrogeek/astrology-engine": "workspace:*",
         "@astrogeek/auth": "workspace:*",
+        "@astrogeek/contracts": "workspace:*",
         "hono": "4.12.33",
         "zod": "4.4.3",
+      },
+      "devDependencies": {
+        "@electric-sql/pglite": "0.5.4",
       },
     },
     "apps/web": {
@@ -55,6 +61,11 @@
     },
     "packages/contracts": {
       "name": "@astrogeek/contracts",
+      "dependencies": {
+        "@astrogeek/ai-orchestration": "workspace:*",
+        "@astrogeek/astrology-engine": "workspace:*",
+        "zod": "4.4.3",
+      },
     },
     "packages/database": {
       "name": "@astrogeek/database",

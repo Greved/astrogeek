@@ -1,5 +1,11 @@
 {
   "name": "@astrogeek/contracts",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@astrogeek/ai-orchestration": "workspace:*",
+    "@astrogeek/astrology-engine": "workspace:*",
+    "zod": "4.4.3"
+  }
 }
