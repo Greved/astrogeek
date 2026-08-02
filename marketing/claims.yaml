@@ -21,3 +21,13 @@ claims:
       - name: Astrogeek safety specification
         url: https://github.com/Greved/astrogeek
         accessed: 2026-08-02
+  - id: deterministic.unknown-time-omission.v1
+    text: When birth time is unknown, Astrogeek omits the Rising sign and houses instead of guessing time-dependent chart facts.
+    reviewStatus: approved
+    sources:
+      - name: Astrogeek astrology engine specification
+        url: https://github.com/Greved/astrogeek/blob/main/docs/astrogeek-launch-plan/04-astrology-engine-and-content.md
+        accessed: 2026-08-02
+      - name: Swiss Ephemeris Programmer's Manual
+        url: https://www.astro.com/swisseph-download/doc/swephprg.pdf
+        accessed: 2026-08-02
