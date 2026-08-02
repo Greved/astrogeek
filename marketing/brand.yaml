@@ -1,0 +1,13 @@
+version: 1.0.0
+personality:
+  - clear
+  - grounded
+  - companionable
+headline: Astrology that shows its work.
+voice:
+  - plain before technical
+  - warm without certainty
+  - calm and non-alarmist
+visual:
+  primary: oklch(0.45 0.086 230)
+  background: oklch(1 0 0)

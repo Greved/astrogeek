@@ -13,7 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "test": "bun test --timeout 15000 tests/repository apps/api/test apps/worker/test packages && bun run --cwd apps/web test",
+    "test": "bun test --timeout 15000 tests/repository tests/marketing apps/api/test apps/worker/test packages && bun run --cwd apps/web test",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run build && bun run test:e2e",
@@ -27,6 +27,8 @@
     "eslint": "^9.39.0",
     "prettier": "^3.6.0",
     "typescript": "^5.9.0",
-    "typescript-eslint": "^8.46.0"
+    "typescript-eslint": "^8.46.0",
+    "yaml": "2.9.0",
+    "zod": "4.4.3"
   }
 }

@@ -1,0 +1,14 @@
+version: 1.0.0
+positioning:
+  - entertainment
+  - education
+  - self-reflection
+prohibitedClaims:
+  - guaranteed outcomes
+  - concrete event predictions
+  - medical, mental-health, legal, or financial advice
+  - fear, urgency, or fatalistic pressure
+excludedMarkets:
+  - explicit-no-distribution-market
+excludedChannels:
+  - explicit-no-distribution-messaging-channel

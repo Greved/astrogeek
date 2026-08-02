@@ -1,0 +1,15 @@
+version: 1.0.0
+product: astrogeek
+audience:
+  ageMinimum: 18
+  markets:
+    - global-english
+channels:
+  - web
+  - email
+  - organic-social
+approvedClaims:
+  - astrology.shows-work.v1
+  - deterministic.chart-facts.v1
+  - reflective.not-predictive.v1
+privateUserFields: []

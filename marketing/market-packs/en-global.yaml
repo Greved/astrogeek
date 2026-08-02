@@ -1,0 +1,14 @@
+version: 1.0.0
+market: en-global
+locales:
+  - en-US
+  - en-GB
+  - en-CA
+  - en-AU
+sources:
+  - name: IANA Time Zone Database
+    url: https://www.iana.org/time-zones
+    accessed: 2026-08-02
+  - name: Astronomy Engine
+    url: https://github.com/cosinekitty/astronomy
+    accessed: 2026-08-02
